@@ -1,4 +1,4 @@
-#include <string.h>
+#include <stddef.h>
 
 char *strncpy(char *dst, const char *src, size_t n)
 {
