@@ -1,0 +1,122 @@
+#
+# For a description of the syntax of this configuration file,
+# see extra/config/Kconfig-language.txt
+#
+mainmenu "Clibc Configuration"
+
+menu "Machine-dependent settings"
+    choice
+        prompt "Select CPU Architecture"
+        default CLIBC_IS_X86_64
+        help
+            This is the menu for configuring machine-dependent
+            settings like the target CPU architecture.
+
+    config CLIBC_IS_X86_64
+        bool "x86_64"
+
+    endchoice
+endmenu
+
+menu "Build options"
+    config CLIBC_OPTIMIZATION
+        string "Optimization flags"
+        default "-O2"
+        help
+            Flags passed to the compiler when building the library.
+            Common choices are "-O0" (debug), "-O2" (default) and
+            "-Os" (smaller code).
+
+    config CLIBC_WARNINGS
+        string "Warning flags"
+        default "-Wall -Wextra"
+        help
+            Warning flags passed to the compiler.
+
+    config CLIBC_DEBUG
+        bool "Build with debug information"
+        default n
+        help
+            Add -g to the compiler flags and keep debug symbols.
+
+    config CLIBC_PIC
+        bool "Build position-independent code"
+        default n
+        help
+            Add -fPIC to the compiler flags. Disable this for a
+            fully static, freestanding library.
+endmenu
+
+menu "Library features"
+    config CLIBC_ENABLE_MALLOC
+        bool "malloc/free"
+        default y
+        help
+            Build the simple brk-based allocator.
+
+    config CLIBC_ENABLE_STRING
+        bool "string functions"
+        default y
+        help
+            Build memcpy, memset, strlen, strcmp and friends.
+
+    config CLIBC_ENABLE_UNISTD
+        bool "unistd functions"
+        default y
+        help
+            Build read, write and _exit.
+
+    config CLIBC_ENABLE_CRT0
+        bool "crt0 startup object"
+        default y
+        help
+            Build the x86_64 startup object used to link test programs
+            and user applications.
+endmenu
+
+menu "Toolchain"
+    config CLIBC_CROSS_COMPILE
+        string "Cross compiler prefix"
+        default ""
+        help
+            Prefix prepended to the compiler, archiver and linker
+            names, for example "x86_64-linux-gnu-".
+
+    config CLIBC_CC
+        string "C compiler"
+        default "gcc"
+        help
+            C compiler used to build the library.
+
+    config CLIBC_AR
+        string "Archiver"
+        default "ar"
+        help
+            Archiver used to create libc.a.
+
+    config CLIBC_LD
+        string "Linker"
+        default "ld"
+        help
+            Linker used to link the test programs.
+endmenu
+
+menu "Installation"
+    config CLIBC_PREFIX
+        string "Install prefix"
+        default "/usr/local"
+        help
+            Prefix used by "make install".
+
+    config CLIBC_LIBDIR
+        string "Library directory"
+        default "/usr/local/lib"
+        help
+            Directory where libc.a and crt0.o are installed.
+
+    config CLIBC_INCLUDEDIR
+        string "Include directory"
+        default "/usr/local/include"
+        help
+            Directory where the public headers are installed.
+endmenu

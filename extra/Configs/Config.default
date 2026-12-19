@@ -1,0 +1,19 @@
+#
+# Default Clibc configuration.
+#
+CLIBC_IS_X86_64=y
+CLIBC_OPTIMIZATION="-O2"
+CLIBC_WARNINGS="-Wall -Wextra"
+# CLIBC_DEBUG is not set
+# CLIBC_PIC is not set
+CLIBC_ENABLE_MALLOC=y
+CLIBC_ENABLE_STRING=y
+CLIBC_ENABLE_UNISTD=y
+CLIBC_ENABLE_CRT0=y
+CLIBC_CROSS_COMPILE=""
+CLIBC_CC="gcc"
+CLIBC_AR="ar"
+CLIBC_LD="ld"
+CLIBC_PREFIX="/usr/local"
+CLIBC_LIBDIR="/usr/local/lib"
+CLIBC_INCLUDEDIR="/usr/local/include"

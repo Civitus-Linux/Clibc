@@ -1,0 +1,13 @@
+#
+# Generated files
+#
+*.o
+conf
+mconf
+lex.zconf.c
+zconf.tab.c
+zconf.tab.h
+lkc_defs.h
+lxtemp.c
+lxtemp
+a.out
