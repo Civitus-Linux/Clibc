@@ -1,0 +1,23 @@
+Clibc third-party notices
+=========================
+
+Clibc source code (src/, include/, tests/, assets/, readme.md)
+  Copyright (C) Civitas Linux contributors
+  Licensed under the BSD 2-Clause License. See LICENSE.
+
+KConfig tool (extra/config/)
+  Copyright (C) 2002 Roman Zippel and contributors
+  Licensed under the GNU General Public License, version 2.0.
+  This is a host build tool derived from the Linux kernel KConfig.
+
+Build system
+  The Makefile layout was inspired by the uClibc build system:
+  Copyright (C) 2000 by Lineo, inc.
+  Copyright (C) 2000-2002 Erik Andersen <andersen@uclibc.org>
+  Original uClibc build files are licensed under the GNU Library General
+  Public License, version 2. The build files in this repository have been
+  rewritten for Clibc, but this notice is kept for attribution.
+
+The BSD 2-Clause License of the library sources is compatible with the
+GPLv2/LGPLv2 build tooling. The license notices in individual files remain
+in effect.

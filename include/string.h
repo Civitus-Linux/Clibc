@@ -17,5 +17,6 @@ char  *strcpy (char *dst, const char *src);
 char  *strncpy(char *dst, const char *src, size_t n);
 char  *strchr (const char *s, int c);
 char  *strrchr(const char *s, int c);
+char *strcat(char *dst, const char *src);
 
 #endif

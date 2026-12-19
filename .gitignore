@@ -1,3 +1,6 @@
 test/
 *.o
 *.d
+.config
+.config.old
+ROADMAP.md
