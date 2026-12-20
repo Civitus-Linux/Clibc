@@ -39,5 +39,20 @@ int main(void)
     if (buf[2] != 'z' || buf[3] != 'z')
         return 12;
 
+    if (memccpy(buf, "ab,cd", ',', 5) != buf + 3)
+        return 13;
+
+    if (memcmp(buf, "ab,", 3) != 0)
+        return 14;
+
+    if (memccpy(buf, "abcde", 'z', 5) != NULL)
+        return 15;
+
+    if (memccpy(buf, "abc", 'a', 0) != NULL)
+        return 16;
+
+    if (memccpy(buf, "a\xff", 0xff, 2) != buf + 2)
+        return 17;
+
     return 0;
 }

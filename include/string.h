@@ -18,5 +18,6 @@ char  *strncpy(char *dst, const char *src, size_t n);
 char  *strchr (const char *s, int c);
 char  *strrchr(const char *s, int c);
 char *strcat(char *dst, const char *src);
+void *memccpy(void *dst, const void *src, int c, size_t n);
 
 #endif
