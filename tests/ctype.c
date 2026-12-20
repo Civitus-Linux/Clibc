@@ -450,5 +450,60 @@ int main(void)
             return 168;
     }
 
+        int n;
+
+    if (!ispunct('!'))
+        return 169;
+    if (!ispunct('/'))
+        return 170;
+    if (!ispunct(':'))
+        return 171;
+    if (!ispunct('@'))
+        return 172;
+    if (!ispunct('['))
+        return 173;
+    if (!ispunct('_'))
+        return 174;
+    if (!ispunct('`'))
+        return 175;
+    if (!ispunct('{'))
+        return 176;
+    if (!ispunct('~'))
+        return 177;
+
+    if (ispunct('a'))
+        return 178;
+    if (ispunct('Z'))
+        return 179;
+    if (ispunct('0'))
+        return 180;
+    if (ispunct('9'))
+        return 181;
+    if (ispunct(' '))
+        return 182;
+    if (ispunct('\n'))
+        return 183;
+    if (ispunct(127))
+        return 184;
+    if (ispunct(128))
+        return 185;
+    if (ispunct(-1))
+        return 186;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= '!' && c <= '~') && !((c >= '0' && c <= '9') ||
+                     (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'));
+        if ((ispunct(c) != 0) != waited)
+            return 187;
+    }
+
+    n = 0;
+    for (c = 0; c < 256; c++) {
+        if (ispunct(c))
+            n++;
+    }
+    if (n != 32)
+        return 188;
+
     return 0;
 }
