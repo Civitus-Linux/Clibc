@@ -129,5 +129,69 @@ int main(void)
             return 48;
     }
 
+    if (!isdigit('0'))
+        return 49;
+    if (!isdigit('5'))
+        return 50;
+    if (!isdigit('9'))
+        return 51;
+
+    if (isdigit('/'))
+        return 52;
+    if (isdigit(':'))
+        return 53;
+
+    if (isdigit('a'))
+        return 54;
+    if (isdigit(' '))
+        return 55;
+
+    if (isdigit(0))
+        return 56;
+    if (isdigit(5))
+        return 57;
+
+    if (isdigit(-1))
+        return 58;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= '0' && c <= '9');
+        if ((isdigit(c) != 0) != waited)
+            return 59;
+    }
+
+    if (!isalnum('A'))
+        return 60;
+    if (!isalnum('z'))
+        return 61;
+    if (!isalnum('0'))
+        return 62;
+    if (!isalnum('9'))
+        return 63;
+
+    if (isalnum('_'))
+        return 64;
+    if (isalnum('@'))
+        return 65;
+    if (isalnum('['))
+        return 66;
+    if (isalnum('/'))
+        return 67;
+    if (isalnum(':'))
+        return 68;
+    if (isalnum(' '))
+        return 69;
+
+    if (isalnum(-1))
+        return 70;
+    if (isalnum(0xC9))
+        return 71;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+        if ((isalnum(c) != 0) != waited)
+            return 72;
+    }
+
     return 0;
 }
