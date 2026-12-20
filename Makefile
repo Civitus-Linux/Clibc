@@ -77,6 +77,7 @@ lib-srcs-y := src/syscall.c
 lib-srcs-$(CLIBC_ENABLE_MALLOC) += src/malloc/malloc.c src/malloc/free.c
 lib-srcs-$(CLIBC_ENABLE_STRING) += $(wildcard src/string/*.c)
 lib-srcs-$(CLIBC_ENABLE_UNISTD) += $(wildcard src/unistd/*.c)
+lib-srcs-$(CLIBC_ENABLE_LIBGEN) += src/libgen/basename.c
 
 LIB_SRCS := $(sort $(lib-srcs-y))
 LIB_OBJS := $(LIB_SRCS:.c=.o)
@@ -109,6 +110,9 @@ TEST_SRCS += tests/malloc.c
 endif
 ifeq ($(CLIBC_ENABLE_UNISTD),y)
 TEST_SRCS += tests/hello.c tests/unistd.c
+endif
+ifeq ($(CLIBC_ENABLE_LIBGEN),y)
+TEST_SRCS += tests/libgen.c
 endif
 TEST_BINS := $(patsubst tests/%.c,tests/out/%,$(TEST_SRCS))
 
