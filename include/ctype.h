@@ -11,5 +11,6 @@ int islower(int c);
 int isspace(int c);
 int iscntrl(int c);
 int isblank(int c);
+int isprint(int c);
 
 #endif

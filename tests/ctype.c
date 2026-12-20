@@ -299,7 +299,7 @@ int main(void)
             return 112;
     }
 
-        if (!isblank(' '))
+    if (!isblank(' '))
         return 113;
     if (!isblank('\t'))
         return 114;
@@ -338,7 +338,7 @@ int main(void)
             return 127;
     }
 
-        if (!iscntrl(0))
+    if (!iscntrl(0))
         return 128;
     if (!iscntrl('\t'))
         return 129;
@@ -371,5 +371,45 @@ int main(void)
         if ((iscntrl(c) != 0) != waited)
             return 140;
     }
+
+    if (!isprint(' '))
+        return 141;
+    if (!isprint('~'))
+        return 142;
+    if (!isprint('a'))
+        return 143;
+    if (!isprint('0'))
+        return 144;
+
+    if (isprint(31))
+        return 145;
+    if (isprint(127))
+        return 146;
+    if (isprint('\n'))
+        return 147;
+    if (isprint('\t'))
+        return 148;
+    if (isprint(0))
+        return 149;
+
+    if (isprint(128))
+        return 150;
+    if (isprint(0xff))
+        return 151;
+
+    if (isprint(-1))
+        return 152;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= ' ' && c <= '~');
+        if ((isprint(c) != 0) != waited)
+            return 153;
+    }
+
+    for (c = 0; c < 128; c++) {
+        if ((isprint(c) != 0) == (iscntrl(c) != 0))
+            return 154;
+    }
+
     return 0;
 }
