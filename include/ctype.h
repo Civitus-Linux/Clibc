@@ -16,5 +16,6 @@ int isgraph(int c);
 int ispunct(int c);
 int isxdigit(int c);
 int isascii(int c);
+int toascii(int c);
 
 #endif

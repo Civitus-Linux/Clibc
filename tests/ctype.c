@@ -553,5 +553,81 @@ int main(void)
             return 206;
     }
 
+        if (!isascii(0))
+        return 207;
+    if (!isascii(1))
+        return 208;
+    if (!isascii(65))
+        return 209;
+    if (!isascii('A'))
+        return 210;
+    if (!isascii('z'))
+        return 211;
+    if (!isascii(127))
+        return 212;
+
+    if (isascii(-1))
+        return 213;
+    if (isascii(128))
+        return 214;
+    if (isascii(255))
+        return 215;
+    if (isascii(256))
+        return 216;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 0 && c <= 127);
+
+        if ((isascii(c) != 0) != waited)
+            return 217;
+    }
+
+    if (isascii(-128))
+        return 218;
+    if (isascii(-100))
+        return 219;
+    if (isascii(1000))
+        return 220;
+
+            if (toascii(0) != 0)
+        return 221;
+    if (toascii(1) != 1)
+        return 222;
+    if (toascii(65) != 65)
+        return 223;
+    if (toascii('A') != 'A')
+        return 224;
+    if (toascii('z') != 'z')
+        return 225;
+    if (toascii(127) != 127)
+        return 226;
+
+    if (toascii(128) != 0)
+        return 227;
+    if (toascii(129) != 1)
+        return 228;
+    if (toascii(255) != 127)
+        return 229;
+
+    if (toascii(256) != 0)
+        return 230;
+    if (toascii(257) != 1)
+        return 231;
+
+    if (toascii(-1) != 127)
+        return 232;
+    if (toascii(-128) != 0)
+        return 233;
+
+    for (c = 0; c < 512; c++) {
+        if (toascii(c) != (c & 0x7f))
+            return 234;
+    }
+
+    for (c = 0; c < 128; c++) {
+        if (toascii(c) != c)
+            return 235;
+    }
+
     return 0;
 }
