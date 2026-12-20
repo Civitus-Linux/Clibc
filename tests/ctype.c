@@ -41,5 +41,93 @@ int main(void)
             return 14;
     }
 
+    if (toupper('a') != 'A')
+        return 15;
+    if (toupper('m') != 'M')
+        return 16;
+    if (toupper('z') != 'Z')
+        return 17;
+
+    if (toupper('A') != 'A')
+        return 18;
+    if (toupper('Z') != 'Z')
+        return 19;
+
+    if (toupper('`') != '`')
+        return 20;
+    if (toupper('{') != '{')
+        return 21;
+
+    if (toupper('0') != '0')
+        return 22;
+    if (toupper(' ') != ' ')
+        return 23;
+    if (toupper('\0') != '\0')
+        return 24;
+
+    if (toupper(-1) != -1)
+        return 25;
+    if (toupper(0xE9) != 0xE9)
+        return 26;
+    if (toupper(0xff) != 0xff)
+        return 27;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 'a' && c <= 'z') ? c - ('a' - 'A') : c;
+        if (toupper(c) != waited)
+            return 28;
+    }
+
+    for (c = 'a'; c <= 'z'; c++) {
+        if (tolower(toupper(c)) != c)
+            return 29;
+    }
+
+    if (!isalpha('A'))
+        return 30;
+    if (!isalpha('M'))
+        return 31;
+    if (!isalpha('Z'))
+        return 32;
+    if (!isalpha('a'))
+        return 33;
+    if (!isalpha('m'))
+        return 34;
+    if (!isalpha('z'))
+        return 35;
+
+    if (isalpha('@'))
+        return 36;
+    if (isalpha('['))
+        return 37;
+    if (isalpha('`'))
+        return 38;
+    if (isalpha('{'))
+        return 39;
+    if (isalpha('_'))
+        return 40;
+
+    if (isalpha('0'))
+        return 41;
+    if (isalpha('9'))
+        return 42;
+    if (isalpha(' '))
+        return 43;
+    if (isalpha('\0'))
+        return 44;
+
+    if (isalpha(-1))
+        return 45;
+    if (isalpha(0xC9))
+        return 46;
+    if (isalpha(0xff))
+        return 47;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+        if ((isalpha(c) != 0) != waited)
+            return 48;
+    }
+
     return 0;
 }

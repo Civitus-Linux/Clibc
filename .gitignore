@@ -5,3 +5,4 @@ tests/out/
 .config.old
 ROADMAP.md
 include/Clibc_Congfiuration.h
+.vscode
