@@ -35,7 +35,7 @@
  * Toolchain
  */
 #define __CLIBC_CROSS_COMPILE__ ""
-#define __CLIBC_CC__ "cc"
+#define __CLIBC_CC__ "x86_64-unknown-linux-musl-gcc"
 #define __CLIBC_AR__ "ar"
 #define __CLIBC_LD__ "ld"
 

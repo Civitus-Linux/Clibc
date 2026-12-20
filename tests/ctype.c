@@ -226,5 +226,78 @@ int main(void)
             return 84;
     }
 
+    if (!islower('a'))
+        return 85;
+    if (!islower('m'))
+        return 86;
+    if (!islower('z'))
+        return 87;
+
+    if (islower('A'))
+        return 88;
+    if (islower('Z'))
+        return 89;
+
+    if (islower('`'))
+        return 90;
+    if (islower('{'))
+        return 91;
+
+    if (islower('0'))
+        return 92;
+    if (islower(' '))
+        return 93;
+
+    if (islower(-1))
+        return 94;
+    if (islower(0xE9))
+        return 95;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 'a' && c <= 'z');
+        if ((islower(c) != 0) != waited)
+            return 96;
+    }
+
+    if (!isspace(' '))
+        return 97;
+    if (!isspace('\t'))
+        return 98;
+    if (!isspace('\n'))
+        return 99;
+    if (!isspace('\v'))
+        return 100;
+    if (!isspace('\f'))
+        return 101;
+    if (!isspace('\r'))
+        return 102;
+
+    if (isspace('a'))
+        return 103;
+    if (isspace('0'))
+        return 104;
+    if (isspace('\0'))
+        return 105;
+
+    if (isspace(8))
+        return 106;
+    if (isspace(14))
+        return 107;
+    if (isspace(31))
+        return 108;
+    if (isspace(33))
+        return 109;
+
+    if (isspace(-1))
+        return 110;
+    if (isspace(0xA0))
+        return 111;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c == ' ') || (c >= '\t' && c <= '\r');
+        if ((isspace(c) != 0) != waited)
+            return 112;
+    }
+
     return 0;
 }
