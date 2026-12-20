@@ -299,5 +299,77 @@ int main(void)
             return 112;
     }
 
+        if (!isblank(' '))
+        return 113;
+    if (!isblank('\t'))
+        return 114;
+
+    if (isblank('\n'))
+        return 115;
+    if (isblank('\v'))
+        return 116;
+    if (isblank('\f'))
+        return 117;
+    if (isblank('\r'))
+        return 118;
+
+    if (isblank('a'))
+        return 119;
+    if (isblank('0'))
+        return 120;
+    if (isblank('\0'))
+        return 121;
+
+    if (isblank(8))
+        return 122;
+    if (isblank(31))
+        return 123;
+    if (isblank(33))
+        return 124;
+
+    if (isblank(-1))
+        return 125;
+    if (isblank(0xA0))
+        return 126;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c == ' ') || (c == '\t');
+        if ((isblank(c) != 0) != waited)
+            return 127;
+    }
+
+        if (!iscntrl(0))
+        return 128;
+    if (!iscntrl('\t'))
+        return 129;
+    if (!iscntrl('\n'))
+        return 130;
+    if (!iscntrl(31))
+        return 131;
+    if (!iscntrl(127))
+        return 132;
+
+    if (iscntrl(32))
+        return 133;
+    if (iscntrl('a'))
+        return 134;
+    if (iscntrl('0'))
+        return 135;
+    if (iscntrl(126))
+        return 136;
+
+    if (iscntrl(128))
+        return 137;
+    if (iscntrl(0xff))
+        return 138;
+
+    if (iscntrl(-1))
+        return 139;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 0 && c <= 31) || c == 127;
+        if ((iscntrl(c) != 0) != waited)
+            return 140;
+    }
     return 0;
 }

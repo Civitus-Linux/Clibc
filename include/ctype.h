@@ -9,5 +9,7 @@ int isalnum(int c);
 int isupper(int c);
 int islower(int c);
 int isspace(int c);
+int iscntrl(int c);
+int isblank(int c);
 
 #endif
