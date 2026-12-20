@@ -505,5 +505,53 @@ int main(void)
     if (n != 32)
         return 188;
 
+    if (!isxdigit('0'))
+        return 189;
+    if (!isxdigit('5'))
+        return 190;
+    if (!isxdigit('9'))
+        return 191;
+
+    if (!isxdigit('a'))
+        return 192;
+    if (!isxdigit('f'))
+        return 193;
+    if (!isxdigit('A'))
+        return 194;
+    if (!isxdigit('F'))
+        return 195;
+
+    if (isxdigit('/'))
+        return 196;
+    if (isxdigit(':'))
+        return 197;
+    if (isxdigit('g'))
+        return 198;
+    if (isxdigit('G'))
+        return 199;
+
+    if (isxdigit(' '))
+        return 200;
+    if (isxdigit('\n'))
+        return 201;
+    if (isxdigit('\0'))
+        return 202;
+
+    if (isxdigit(-1))
+        return 203;
+    if (isxdigit(0xC9))
+        return 204;
+    if (isxdigit(0xff))
+        return 205;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= '0' && c <= '9') ||
+                     (c >= 'a' && c <= 'f') ||
+                     (c >= 'A' && c <= 'F');
+
+        if ((isxdigit(c) != 0) != waited)
+            return 206;
+    }
+
     return 0;
 }
