@@ -12,5 +12,6 @@ int isspace(int c);
 int iscntrl(int c);
 int isblank(int c);
 int isprint(int c);
+int isgraph(int c);
 
 #endif

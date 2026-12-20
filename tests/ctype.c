@@ -411,5 +411,44 @@ int main(void)
             return 154;
     }
 
+    if (!isgraph('!'))
+        return 155;
+    if (!isgraph('~'))
+        return 156;
+    if (!isgraph('a'))
+        return 157;
+    if (!isgraph('0'))
+        return 158;
+
+    if (isgraph(' '))
+        return 159;
+    if (isgraph(127))
+        return 160;
+    if (isgraph('\n'))
+        return 161;
+    if (isgraph('\t'))
+        return 162;
+    if (isgraph(0))
+        return 163;
+
+    if (isgraph(128))
+        return 164;
+    if (isgraph(0xff))
+        return 165;
+
+    if (isgraph(-1))
+        return 166;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= '!' && c <= '~');
+        if ((isgraph(c) != 0) != waited)
+            return 167;
+    }
+
+    for (c = 0; c < 256; c++) {
+        if ((isprint(c) != 0) != ((isgraph(c) != 0) || c == ' '))
+            return 168;
+    }
+
     return 0;
 }
