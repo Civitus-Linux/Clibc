@@ -58,10 +58,11 @@ CLIBC_OPTIMIZATION := -O2
 endif
 CLIBC_WARNINGS := $(call qstrip,$(CLIBC_WARNINGS))
 ifeq ($(CLIBC_WARNINGS),)
-CLIBC_WARNINGS := -Wall -Wextra
+CLIBC_WARNINGS := -Wall -Wextra -Wpedantic
 endif
 
 CFLAGS := -std=c11 -ffreestanding -fno-builtin -fno-stack-protector -fno-pie \
+          -fno-tree-loop-distribute-patterns \
           -fno-asynchronous-unwind-tables -nostdinc -Iinclude -Isrc \
           -MMD -MP -include $(KCONFIG_HEADER) \
           $(CLIBC_OPTIMIZATION) $(CLIBC_WARNINGS)
@@ -79,7 +80,8 @@ lib-srcs-$(CLIBC_ENABLE_STRING) += $(wildcard src/string/*.c)
 lib-srcs-$(CLIBC_ENABLE_UNISTD) += $(wildcard src/unistd/*.c)
 lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/ctype/*.c)
 lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/strings/*.c)
-lib-srcs-$(CLIBC_ENABLE_LIBGEN) += src/libgen/basename.c
+lib-srcs-$(CLIBC_ENABLE_LIBGEN) += src/libgen/basename.c src/libgen/dirname.c
+lib-srcs-$(CLIBC_ENABLE_STDLIB) += $(wildcard src/stdlib/*.c)
 
 LIB_SRCS := $(sort $(lib-srcs-y))
 LIB_OBJS := $(LIB_SRCS:.c=.o)
@@ -116,6 +118,9 @@ endif
 ifeq ($(CLIBC_ENABLE_LIBGEN),y)
 TEST_SRCS += tests/libgen.c
 endif
+ifeq ($(CLIBC_ENABLE_STDLIB),y)
+TEST_SRCS += tests/stdlib.c
+endif
 ifeq ($(CLIBC_ENABLE_CTYPE),y)
 TEST_SRCS += tests/ctype.c
 endif
@@ -137,7 +142,6 @@ endif
 endif
 
 all:
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	@$(MAKE) --no-print-directory defconfig $(if $(filter 1,$(V)),,>/dev/null)
 	@$(MAKE) --no-print-directory all
 else
@@ -174,39 +178,30 @@ $(MCONFIG): $(KCONFIG_SRCS)
 	$(Q)$(MAKE) --no-print-directory -C extra/config QDIR=extra/config/ V=$(V) ncurses mconf
 
 config: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) $(KCONFIG_IN)
 
 menuconfig: $(MCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(MCONFIG) $(KCONFIG_IN)
 
 oldconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -o $(KCONFIG_IN)
 
 silentoldconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -s $(KCONFIG_IN)
 
 syncconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -S $(KCONFIG_IN)
 
 defconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -d $(KCONFIG_IN)
 
 allyesconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -y $(KCONFIG_IN)
 
 allnoconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -n $(KCONFIG_IN)
 
 randconfig: $(KCONFIG)
-	$(call quiet,GEN,$(KCONFIG_HEADER))
 	$(Q)$(KCONFIG) -r $(KCONFIG_IN)
 
 tests: $(TEST_BINS)
@@ -269,7 +264,7 @@ help:
 	@echo '  menuconfig      - interactive curses-based configurator'
 	@echo '  oldconfig       - resolve unresolved symbols in .config'
 	@echo '  silentoldconfig - resolve unresolved symbols silently'
-	@echo '  syncconfig      - non-interactive sync of .config/header'
+	@echo '  syncconfig      - regenerate include/Clibc_Configuration.h from .config'
 	@echo '  randconfig      - generate a random .config'
 	@echo
 	@echo 'Installation:'

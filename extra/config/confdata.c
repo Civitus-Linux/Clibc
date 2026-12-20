@@ -17,6 +17,8 @@ const char conf_def_filename[] = ".config";
 
 const char conf_defname[] = "extra/Configs/Config.default";
 
+#define CONFIG_HEADER "include/Clibc_Configuration.h"
+
 const char *conf_confnames[] = {
 	".config",
 	conf_defname,
@@ -253,66 +255,12 @@ int conf_read(const char *name)
 	return 0;
 }
 
-int conf_write(const char *name)
+static void conf_write_entries(FILE *out, FILE *out_h)
 {
-	FILE *out, *out_h;
 	struct symbol *sym;
 	struct menu *menu;
-	const char *basename;
-	char dirname[128], tmpname[128], newname[128];
 	int type, l;
 	const char *str;
-	const char *major, *minor, *sublevel;
-
-	dirname[0] = 0;
-	if (name && name[0]) {
-		char *slash = strrchr(name, '/');
-		if (slash) {
-			int size = slash - name + 1;
-			memcpy(dirname, name, size);
-			dirname[size] = 0;
-			if (slash[1])
-				basename = slash + 1;
-			else
-				basename = conf_def_filename;
-		} else
-			basename = name;
-	} else
-		basename = conf_def_filename;
-
-	sprintf(newname, "%s.tmpconfig.%d", dirname, getpid());
-	out = fopen(newname, "w");
-	if (!out)
-		return 1;
-	out_h = NULL;
-	if (!name) {
-		out_h = fopen(".tmpconfig.h", "w");
-		if (!out_h)
-			return 1;
-	}
-	fprintf(out, "#\n"
-		     "# Automatically generated make config: don't edit\n"
-		     "#\n");
-	major = getenv("MAJOR_VERSION");
-	if (!major)
-		major = "0";
-	minor = getenv("MINOR_VERSION");
-	if (!minor)
-		minor = "0";
-	sublevel = getenv("SUBLEVEL");
-	if (!sublevel)
-		sublevel = "0";
-	if (out_h)
-		fprintf(out_h, "/*\n"
-			     " * Automatically generated C config: don't edit\n"
-			     " */\n"
-			     "/*\n"
-			     " * Version Number\n"
-			     " */\n"
-			     "#define __CLIBC_MAJOR__ %s\n"
-			     "#define __CLIBC_MINOR__ %s\n"
-			     "#define __CLIBC_SUBLEVEL__ %s\n",
-			     major, minor, sublevel);
 
 	if (!sym_change_count)
 		sym_clear_all_valid();
@@ -324,10 +272,11 @@ int conf_write(const char *name)
 			if (!menu_is_visible(menu))
 				goto next;
 			str = menu_get_prompt(menu);
-			fprintf(out, "\n"
-				     "#\n"
-				     "# %s\n"
-				     "#\n", str);
+			if (out)
+				fprintf(out, "\n"
+					     "#\n"
+					     "# %s\n"
+					     "#\n", str);
 			if (out_h)
 				fprintf(out_h, "\n"
 					       "/*\n"
@@ -349,17 +298,20 @@ int conf_write(const char *name)
 			case S_TRISTATE:
 				switch (sym_get_tristate_value(sym)) {
 				case no:
-					fprintf(out, "# %s is not set\n", sym->name);
+					if (out)
+						fprintf(out, "# %s is not set\n", sym->name);
 					if (out_h)
 						fprintf(out_h, "#undef __%s__\n", sym->name);
 					break;
 				case mod:
-					fprintf(out, "%s=m\n", sym->name);
+					if (out)
+						fprintf(out, "%s=m\n", sym->name);
 					if (out_h)
 						fprintf(out_h, "#define %s_MODULE 1\n", sym->name);
 					break;
 				case yes:
-					fprintf(out, "%s=y\n", sym->name);
+					if (out)
+						fprintf(out, "%s=y\n", sym->name);
 					if (out_h)
 						fprintf(out_h, "#define __%s__ 1\n", sym->name);
 					break;
@@ -368,39 +320,45 @@ int conf_write(const char *name)
 			case S_STRING:
 				// fix me
 				str = sym_get_string_value(sym);
-				fprintf(out, "%s=\"", sym->name);
+				if (out)
+					fprintf(out, "%s=\"", sym->name);
 				if (out_h)
 					fprintf(out_h, "#define __%s__ \"", sym->name);
 				do {
 					l = strcspn(str, "\"\\");
 					if (l) {
-						fwrite(str, l, 1, out);
+						if (out)
+							fwrite(str, l, 1, out);
 						if (out_h)
 							fwrite(str, l, 1, out_h);
 					}
 					str += l;
 					while (*str == '\\' || *str == '"') {
-						fprintf(out, "\\%c", *str);
+						if (out)
+							fprintf(out, "\\%c", *str);
 						if (out_h)
 							fprintf(out_h, "\\%c", *str);
 						str++;
 					}
 				} while (*str);
-				fputs("\"\n", out);
+				if (out)
+					fputs("\"\n", out);
 				if (out_h)
 					fputs("\"\n", out_h);
 				break;
 			case S_HEX:
 				str = sym_get_string_value(sym);
 				if (str[0] != '0' || (str[1] != 'x' && str[1] != 'X')) {
-					fprintf(out, "%s=%s\n", sym->name, str);
+					if (out)
+						fprintf(out, "%s=%s\n", sym->name, str);
 					if (out_h)
 						fprintf(out_h, "#define __%s__ 0x%s\n", sym->name, str);
 					break;
 				}
 			case S_INT:
 				str = sym_get_string_value(sym);
-				fprintf(out, "%s=%s\n", sym->name, str);
+				if (out)
+					fprintf(out, "%s=%s\n", sym->name, str);
 				if (out_h)
 					fprintf(out_h, "#define __%s__ %s\n", sym->name, str);
 				break;
@@ -421,11 +379,39 @@ int conf_write(const char *name)
 			}
 		}
 	}
+}
+
+int conf_write(const char *name)
+{
+	FILE *out;
+	const char *basename;
+	char dirname[128], tmpname[128], newname[128];
+
+	dirname[0] = 0;
+	if (name && name[0]) {
+		char *slash = strrchr(name, '/');
+		if (slash) {
+			int size = slash - name + 1;
+			memcpy(dirname, name, size);
+			dirname[size] = 0;
+			if (slash[1])
+				basename = slash + 1;
+			else
+				basename = conf_def_filename;
+		} else
+			basename = name;
+	} else
+		basename = conf_def_filename;
+
+	sprintf(newname, "%s.tmpconfig.%d", dirname, getpid());
+	out = fopen(newname, "w");
+	if (!out)
+		return 1;
+	fprintf(out, "#\n"
+		     "# Automatically generated make config: don't edit\n"
+		     "#\n");
+	conf_write_entries(out, NULL);
 	fclose(out);
-	if (out_h) {
-		fclose(out_h);
-		rename(".tmpconfig.h", "include/Clibc_Configuration.h");
-	}
 	if (!name || basename != conf_def_filename) {
 		if (!name)
 			name = conf_def_filename;
@@ -437,6 +423,50 @@ int conf_write(const char *name)
 		return 1;
 
 	sym_change_count = 0;
+
+	return 0;
+}
+
+int conf_write_autoconf(void)
+{
+	FILE *out_h;
+	const char *major, *minor, *sublevel;
+
+	out_h = fopen(".tmpconfig.h", "w");
+	if (!out_h)
+		return 1;
+
+	fprintf(out_h, "#ifndef _CLIBC_CONFIGURATION_H\n"
+		       "#define _CLIBC_CONFIGURATION_H\n"
+		       "\n");
+
+	major = getenv("MAJOR_VERSION");
+	if (!major)
+		major = "0";
+	minor = getenv("MINOR_VERSION");
+	if (!minor)
+		minor = "0";
+	sublevel = getenv("SUBLEVEL");
+	if (!sublevel)
+		sublevel = "0";
+	fprintf(out_h, "/*\n"
+		       " * Automatically generated C config: don't edit\n"
+		       " */\n"
+		       "/*\n"
+		       " * Version Number\n"
+		       " */\n"
+		       "#define __CLIBC__ %s\n"
+		       "#define __CLIBC_MAJOR__ %s\n"
+		       "#define __CLIBC_MINOR__ %s\n"
+		       "#define __CLIBC_SUBLEVEL__ %s\n",
+		       major, major, minor, sublevel);
+
+	conf_write_entries(NULL, out_h);
+
+	fputs("\n#endif\n", out_h);
+	fclose(out_h);
+	if (rename(".tmpconfig.h", CONFIG_HEADER))
+		return 1;
 
 	return 0;
 }

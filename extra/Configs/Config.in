@@ -41,7 +41,7 @@ menu "Build options"
 
     config CLIBC_PIC
         bool "Build position-independent code"
-        default n
+        default y
         help
             Add -fPIC to the compiler flags. Disable this for a
             fully static, freestanding library.
@@ -85,6 +85,12 @@ menu "Library features"
         depends on CLIBC_ENABLE_STRING
         help
             Build libgen functions such as basename.
+
+    config CLIBC_ENABLE_STDLIB
+        bool "stdlib functions"
+        default y
+        help
+            Build functions declared in stdlib.h such as atoi.
 
     config CLIBC_ENABLE_CRT0
         bool "crt0 startup object"

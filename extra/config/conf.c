@@ -563,6 +563,8 @@ int main(int ac, char **av)
 			check_conf(&rootmenu);
 		} while (conf_cnt);
 	}
+	if (input_mode == set_sync)
+		return conf_write_autoconf();
 	conf_write(NULL);
 	return 0;
 }
