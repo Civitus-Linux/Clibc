@@ -59,6 +59,12 @@ menu "Library features"
         default y
         help
             Build memcpy, memset, strlen, strcmp and friends.
+        
+    config CLIBC_ENABLE_CTYPE
+	    bool "Character classification and conversion"
+	    default y
+	    help
+	        Build the functions declared in ctype.h: isalpha, isdigit, isalnum, isupper, islower, isspace, isblank, iscntrl, isprint, isgraph, ispunct, isxdigit, tolower and toupper.
 
     config CLIBC_ENABLE_UNISTD
         bool "unistd functions"
