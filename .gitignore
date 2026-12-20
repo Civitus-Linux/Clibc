@@ -4,6 +4,6 @@ tests/out/
 .config
 .config.old
 ROADMAP.md
-include/Clibc_Congfiuration.h
+include/Clibc_Configuration.h
 .vscode
 libc.a

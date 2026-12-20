@@ -1,6 +1,8 @@
 #ifndef _CTYPE_H
 #define _CTYPE_H
 
+#include <Clibc_Configuration.h>
+
 int tolower(int c);
 int toupper(int c);
 int isalpha(int c);

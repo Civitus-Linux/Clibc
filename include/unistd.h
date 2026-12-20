@@ -2,6 +2,7 @@
 #define _UNISTD_H
 
 #include <stddef.h>
+#include <Clibc_Configuration.h>
 
 typedef long ssize_t;
 

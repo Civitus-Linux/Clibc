@@ -1,6 +1,8 @@
 #ifndef _ERRNO_H
 #define _ERRNO_H
 
+#include <Clibc_Configuration.h>
+
 extern int errno;
 
 #define EPERM   1

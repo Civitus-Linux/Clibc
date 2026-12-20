@@ -5,5 +5,6 @@
 
 void *malloc(size_t n);
 void free(void *p);
+int atoi(const char *str);
 
 #endif
