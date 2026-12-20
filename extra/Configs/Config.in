@@ -66,6 +66,13 @@ menu "Library features"
         help
             Build read, write and _exit.
 
+    config CLIBC_ENABLE_LIBGEN
+        bool "libgen functions"
+        default y
+        depends on CLIBC_ENABLE_STRING
+        help
+            Build libgen functions such as basename.
+
     config CLIBC_ENABLE_CRT0
         bool "crt0 startup object"
         default y
