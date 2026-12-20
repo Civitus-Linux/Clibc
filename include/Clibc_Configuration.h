@@ -27,6 +27,7 @@
 #define __CLIBC_ENABLE_MALLOC__ 1
 #define __CLIBC_ENABLE_STRING__ 1
 #define __CLIBC_ENABLE_CTYPE__ 1
+#define __CLIBC_ENABLE_STRINGS__ 1
 #define __CLIBC_ENABLE_UNISTD__ 1
 #define __CLIBC_ENABLE_LIBGEN__ 1
 #define __CLIBC_ENABLE_CRT0__ 1
