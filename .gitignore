@@ -6,3 +6,4 @@ tests/out/
 ROADMAP.md
 include/Clibc_Congfiuration.h
 .vscode
+libc.a

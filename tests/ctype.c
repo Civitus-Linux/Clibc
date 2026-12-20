@@ -193,5 +193,38 @@ int main(void)
             return 72;
     }
 
+    if (!isupper('A'))
+        return 73;
+    if (!isupper('M'))
+        return 74;
+    if (!isupper('Z'))
+        return 75;
+
+    if (isupper('a'))
+        return 76;
+    if (isupper('z'))
+        return 77;
+
+    if (isupper('@'))
+        return 78;
+    if (isupper('['))
+        return 79;
+
+    if (isupper('0'))
+        return 80;
+    if (isupper(' '))
+        return 81;
+
+    if (isupper(-1))
+        return 82;
+    if (isupper(0xC9))
+        return 83;
+
+    for (c = 0; c < 256; c++) {
+        int waited = (c >= 'A' && c <= 'Z');
+        if ((isupper(c) != 0) != waited)
+            return 84;
+    }
+
     return 0;
 }
