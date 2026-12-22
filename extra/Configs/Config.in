@@ -79,6 +79,12 @@ menu "Library features"
         help
             Build read, write and _exit.
 
+    config CLIBC_ENABLE_STDIO
+        bool "stdio functions"
+        default y
+        help
+            Build functions such as fwrite, fputs and puts.
+
     config CLIBC_ENABLE_LIBGEN
         bool "libgen functions"
         default y

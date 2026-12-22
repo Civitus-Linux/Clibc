@@ -82,6 +82,7 @@ lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/ctype/*.c)
 lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/strings/*.c)
 lib-srcs-$(CLIBC_ENABLE_LIBGEN) += src/libgen/basename.c src/libgen/dirname.c
 lib-srcs-$(CLIBC_ENABLE_STDLIB) += $(wildcard src/stdlib/*.c)
+lib-srcs-$(CLIBC_ENABLE_STDIO) += $(wildcard src/stdio/*.c)
 
 LIB_SRCS := $(sort $(lib-srcs-y))
 LIB_OBJS := $(LIB_SRCS:.c=.o)
