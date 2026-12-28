@@ -4,8 +4,8 @@
 qstrip = $(strip $(subst ",,$(1)))
 
 MAJOR_VERSION := 0
-MINOR_VERSION := 0
-SUBLEVEL      := 1
+MINOR_VERSION := 36
+SUBLEVEL      := 0
 VERSION       := $(MAJOR_VERSION).$(MINOR_VERSION).$(SUBLEVEL)
 export MAJOR_VERSION MINOR_VERSION SUBLEVEL VERSION
 
@@ -80,9 +80,10 @@ lib-srcs-$(CLIBC_ENABLE_STRING) += $(wildcard src/string/*.c)
 lib-srcs-$(CLIBC_ENABLE_UNISTD) += $(wildcard src/unistd/*.c)
 lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/ctype/*.c)
 lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/strings/*.c)
-lib-srcs-$(CLIBC_ENABLE_LIBGEN) += src/libgen/basename.c src/libgen/dirname.c
+lib-srcs-$(CLIBC_ENABLE_LIBGEN) += $(wildcard src/libgen/*.c)
 lib-srcs-$(CLIBC_ENABLE_STDLIB) += $(wildcard src/stdlib/*.c)
 lib-srcs-$(CLIBC_ENABLE_STDIO) += $(wildcard src/stdio/*.c)
+lib-srcs-$(CLIBC_ENABLE_LOCALE) += $(wildcard src/locale/*.c)
 
 LIB_SRCS := $(sort $(lib-srcs-y))
 LIB_OBJS := $(LIB_SRCS:.c=.o)
@@ -118,6 +119,9 @@ TEST_SRCS += tests/hello.c tests/unistd.c
 endif
 ifeq ($(CLIBC_ENABLE_LIBGEN),y)
 TEST_SRCS += tests/libgen.c
+endif
+ifeq ($(CLIBC_ENABLE_LIBGEN),y)
+TEST_SRCS += tests/locale.c
 endif
 ifeq ($(CLIBC_ENABLE_STDLIB),y)
 TEST_SRCS += tests/stdlib.c

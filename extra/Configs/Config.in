@@ -91,6 +91,13 @@ menu "Library features"
         depends on CLIBC_ENABLE_STRING
         help
             Build libgen functions such as basename.
+    
+    config CLIBC_ENABLE_LOCALE
+        bool "locale functions"
+        default y
+        depends on CLIBC_ENABLE_STRING
+        help
+            Minimal locale support (only the "C" locale).
 
     config CLIBC_ENABLE_STDLIB
         bool "stdlib functions"
