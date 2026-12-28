@@ -96,6 +96,7 @@ menu "Library features"
         bool "locale functions"
         default y
         depends on CLIBC_ENABLE_STRING
+        depends on CLIBC_ENABLE_STRING
         help
             Minimal locale support (only the "C" locale).
 

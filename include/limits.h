@@ -4,7 +4,16 @@
 #define SCHAR_MIN  (-128)
 #define SCHAR_MAX  127
 #define UCHAR_MAX  255
-#define CHAR_MIN   SCHAR_MIN  // Char sinal in x86_64
+
+#include <Clibc_Configuration.h>
+
+#ifdef __CLIBC_IS_X86_64__
+    #define CHAR_MIN   SCHAR_MIN
+    #define CHAR_MAX   SCHAR_MAX
+#else
+    #error "limits.h: unsupported linux architecture"
+#endif
+
 #define CHAR_MAX   SCHAR_MAX
 #define SHRT_MIN   (-32768)
 #define SHRT_MAX   32767
@@ -15,4 +24,15 @@
 #define LONG_MIN   (-9223372036854775807L - 1)
 #define LONG_MAX   9223372036854775807L
 #define ULONG_MAX  18446744073709551615UL
+
+#define LLONG_MIN   (-9223372036854775807LL - 1)
+#define LLONG_MAX   9223372036854775807LL
+#define ULLONG_MAX  18446744073709551615ULL
+#define MB_LEN_MAX  1
+#define SSIZE_MAX   LONG_MAX
+#define PATH_MAX    4096
+#define NAME_MAX    255
+#define PIPE_BUF    4096
+#define LONG_BIT    64
+#define WORD_BIT    32
 #endif
