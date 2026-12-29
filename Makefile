@@ -4,8 +4,8 @@
 qstrip = $(strip $(subst ",,$(1)))
 
 MAJOR_VERSION := 0
-MINOR_VERSION := 40
-SUBLEVEL      := 1
+MINOR_VERSION := 42
+SUBLEVEL      := 0
 VERSION       := $(MAJOR_VERSION).$(MINOR_VERSION).$(SUBLEVEL)
 export MAJOR_VERSION MINOR_VERSION SUBLEVEL VERSION
 
@@ -75,7 +75,6 @@ endif
 
 # Sources selected by configuration
 lib-srcs-y := src/syscall.c
-lib-srcs-$(CLIBC_ENABLE_MALLOC) += src/malloc/malloc.c src/malloc/free.c
 lib-srcs-$(CLIBC_ENABLE_STRING) += $(wildcard src/string/*.c)
 lib-srcs-$(CLIBC_ENABLE_UNISTD) += $(wildcard src/unistd/*.c)
 lib-srcs-$(CLIBC_ENABLE_CTYPE) += $(wildcard src/ctype/*.c)

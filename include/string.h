@@ -22,5 +22,6 @@ char *strncat(char *dst, const char *src, size_t n);
 void *memccpy(void *dst, const void *src, int c, size_t n);
 int strcoll(const char *s1, const char *s2);
 size_t strxfrm(char *dst, const char *src, size_t n);
+char *strdup(const char *s);
 
 #endif

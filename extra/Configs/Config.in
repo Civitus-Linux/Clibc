@@ -48,12 +48,6 @@ menu "Build options"
 endmenu
 
 menu "Library features"
-    config CLIBC_ENABLE_MALLOC
-        bool "malloc/free"
-        default y
-        help
-            Build the simple brk-based allocator.
-
     config CLIBC_ENABLE_STRING
         bool "string functions"
         default y
