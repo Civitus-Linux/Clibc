@@ -461,5 +461,49 @@ int main(void)
     if (strcmp(strerror(ERFKILL), "Unknown error") != 0)
         return 147;
 
+        char buf[64];
+
+        memset(buf, '#', sizeof buf);
+        if (strerror_r(ENOENT, buf, sizeof buf) != 0)
+            return 148;
+
+        if (strcmp(buf, strerror(ENOENT)) != 0)
+            return 149;
+
+        if (strerror_r(ENOENT, buf, 0) != ERANGE)
+            return 150;
+
+       buf[0] = '#';
+        if (strerror_r(ENOENT, buf, 1) != ERANGE)
+            return 151;
+
+        if (buf[0] != '\0')
+            return 152;
+
+        memset(buf, '#', sizeof buf);
+        if (strerror_r(ENOENT, buf, 4) != ERANGE)
+            return 153;
+
+        if (strcmp(buf, "No ") != 0)
+            return 154;
+
+        if (strerror_r(ENOENT, buf, sizeof "No such file or directory") != 0)
+            return 155;
+
+        if (strcmp(buf, "No such file or directory") != 0)
+            return 156;
+
+        if (strerror_r(99999, buf, sizeof buf) != EINVAL)
+            return 157;
+
+        if (strerror_r(-1, buf, sizeof buf) != EINVAL)
+            return 158;
+
+        if (strerror_r(EINVAL, buf, sizeof buf) != 0)
+            return 159;
+
+        if (strcmp(buf, "Invalid argument") != 0)
+            return 160;
+
     return 0;
 }

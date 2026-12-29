@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-void  *memcpy (void *dst, const void *src, size_t n);
+void  *memcpy(void *dst, const void *src, size_t n);
 void  *memmove(void *dst, const void *src, size_t n);
 void  *memset (void *dst, int c, size_t n);
 int    memcmp (const void *a, const void *b, size_t n);
@@ -24,5 +24,6 @@ int strcoll(const char *s1, const char *s2);
 size_t strxfrm(char *dst, const char *src, size_t n);
 char *strdup(const char *s);
 char *strerror(int errnum);
+int strerror_r(int errnum, char *buf, size_t buflen);
 
 #endif
