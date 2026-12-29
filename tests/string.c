@@ -1,7 +1,18 @@
+#include <errno.h>
 #include <string.h>
 
 static const char abc[] = "abc";
 static const char abcabc[] = "abcabc";
+
+static int strerror_all_ok(void)
+{
+    int i;
+
+    for (i = 0; i <= 133; i++)
+        if (strerror(i) == NULL || strerror(i)[0] == 0)
+            return 1;
+    return 0;
+}
 
 int main(void)
 {
@@ -389,6 +400,66 @@ int main(void)
 
     if (b[0] != '\0')
         return 127;
+
+    if (strcmp(strerror(0), "Success") != 0)
+        return 128;
+
+    if (strcmp(strerror(ENOENT), "No such file or directory") != 0)
+        return 129;
+
+    if (strcmp(strerror(EINVAL), "Invalid argument") != 0)
+        return 130;
+
+    if (strcmp(strerror(EACCES), "Permission denied") != 0)
+        return 131;
+
+    if (strcmp(strerror(ENOMEM), "Cannot allocate memory") != 0)
+        return 132;
+
+    if (strcmp(strerror(EDOM), "Numerical argument out of domain") != 0)
+        return 133;
+
+    if (strcmp(strerror(ERANGE), "Numerical result out of range") != 0)
+        return 134;
+
+    if (strcmp(strerror(EILSEQ), "Invalid or incomplete multibyte or wide character") != 0)
+        return 135;
+
+    if (strerror(-1) == NULL)
+        return 136;
+
+    if (strcmp(strerror(-1), "Unknown error") != 0)
+        return 137;
+
+    if (strerror(99999) == NULL)
+        return 138;
+
+    if (strcmp(strerror(99999), "Unknown error") != 0)
+        return 139;
+
+    if (strerror(41) == NULL)
+        return 140;
+
+    if (strerror(ENOENT) != strerror(ENOENT))
+        return 141;
+
+    if (strerror(EWOULDBLOCK) != strerror(EAGAIN))
+        return 142;
+
+    if (strerror(ENOTSUP) != strerror(EOPNOTSUPP))
+        return 143;
+
+    if (strerror_all_ok() != 0)
+        return 144;
+
+    if (strcmp(strerror(EUCLEAN), "Unknown error") != 0)
+        return 145;
+
+    if (strcmp(strerror(ENOKEY), "Unknown error") != 0)
+        return 146;
+
+    if (strcmp(strerror(ERFKILL), "Unknown error") != 0)
+        return 147;
 
     return 0;
 }
