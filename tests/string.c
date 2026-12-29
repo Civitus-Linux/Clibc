@@ -87,5 +87,12 @@ int main(void)
     if (strcoll("abc", "abd") != strcmp("abc", "abd"))
         return 28;
 
+    if (strxfrm(NULL, "abc", 0) != 3)                          return 29;
+    if (strxfrm(buf, "abc", 10) != 3 || strcmp(buf, "abc"))    return 30;
+    if (strxfrm(buf, "abc", 4)  != 3 || strcmp(buf, "abc"))    return 31;
+    if (strxfrm(buf, "abc", 3)  != 3)                          return 32;
+    if (strxfrm(buf, "abc", 1)  != 3)                          return 33;
+    if (strxfrm(buf, "", 10)    != 0 || buf[0] != '\0')        return 34;
+
     return 0;
 }
