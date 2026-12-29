@@ -54,5 +54,38 @@ int main(void)
     if (memccpy(buf, "a\xff", 0xff, 2) != buf + 2)
         return 17;
 
+    if (strcoll("abc", "abc") != 0)
+        return 18;
+
+    if (strcoll("abc", "abd") >= 0)
+        return 19;
+
+    if (strcoll("abd", "abc") <= 0)
+        return 20;
+
+    if (strcoll("", "") != 0)
+        return 21;
+
+    if (strcoll("", "a") >= 0)
+        return 22;
+
+    if (strcoll("a", "") <= 0)
+        return 23;
+
+    if (strcoll("a", "ab") >= 0)
+        return 24;
+
+    if (strcoll("B", "a") >= 0)
+        return 25;
+
+    if (strcoll("\xc3", "z") <= 0)
+        return 26;
+
+    if (strcoll("\xff", "a") <= 0)
+        return 27;
+
+    if (strcoll("abc", "abd") != strcmp("abc", "abd"))
+        return 28;
+
     return 0;
 }
