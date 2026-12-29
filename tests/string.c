@@ -1,3 +1,4 @@
+
 #include <errno.h>
 #include <string.h>
 
@@ -19,6 +20,8 @@ int main(void)
     char b[32];
     char *r;
     char *q;
+    char buf[64];
+    const char *s;
 
     if (memcpy(b, "abcd", 4) != b)
         return 1;
@@ -461,49 +464,119 @@ int main(void)
     if (strcmp(strerror(ERFKILL), "Unknown error") != 0)
         return 147;
 
-        char buf[64];
+    memset(buf, '#', sizeof buf);
+    if (strerror_r(ENOENT, buf, sizeof buf) != 0)
+        return 148;
 
-        memset(buf, '#', sizeof buf);
-        if (strerror_r(ENOENT, buf, sizeof buf) != 0)
-            return 148;
+    if (strcmp(buf, strerror(ENOENT)) != 0)
+        return 149;
 
-        if (strcmp(buf, strerror(ENOENT)) != 0)
-            return 149;
+    if (strerror_r(ENOENT, buf, 0) != ERANGE)
+        return 150;
 
-        if (strerror_r(ENOENT, buf, 0) != ERANGE)
-            return 150;
+    buf[0] = '#';
+    if (strerror_r(ENOENT, buf, 1) != ERANGE)
+        return 151;
 
-       buf[0] = '#';
-        if (strerror_r(ENOENT, buf, 1) != ERANGE)
-            return 151;
+    if (buf[0] != '\0')
+        return 152;
 
-        if (buf[0] != '\0')
-            return 152;
+    memset(buf, '#', sizeof buf);
+    if (strerror_r(ENOENT, buf, 4) != ERANGE)
+        return 153;
 
-        memset(buf, '#', sizeof buf);
-        if (strerror_r(ENOENT, buf, 4) != ERANGE)
-            return 153;
+    if (strcmp(buf, "No ") != 0)
+        return 154;
 
-        if (strcmp(buf, "No ") != 0)
-            return 154;
+    if (strerror_r(ENOENT, buf, sizeof "No such file or directory") != 0)
+        return 155;
 
-        if (strerror_r(ENOENT, buf, sizeof "No such file or directory") != 0)
-            return 155;
+    if (strcmp(buf, "No such file or directory") != 0)
+        return 156;
 
-        if (strcmp(buf, "No such file or directory") != 0)
-            return 156;
+    if (strerror_r(99999, buf, sizeof buf) != EINVAL)
+        return 157;
 
-        if (strerror_r(99999, buf, sizeof buf) != EINVAL)
-            return 157;
+    if (strerror_r(-1, buf, sizeof buf) != EINVAL)
+        return 158;
 
-        if (strerror_r(-1, buf, sizeof buf) != EINVAL)
-            return 158;
+    if (strerror_r(EINVAL, buf, sizeof buf) != 0)
+        return 159;
 
-        if (strerror_r(EINVAL, buf, sizeof buf) != 0)
-            return 159;
+    if (strcmp(buf, "Invalid argument") != 0)
+        return 160;
 
-        if (strcmp(buf, "Invalid argument") != 0)
-            return 160;
+    s = "abcdef";
+    if (strstr(s, "abc") != s)
+        return 161;
+
+    s = "abcdef";
+    if (strstr(s, "def") != s + 3)
+        return 162;
+
+    if (strstr("abcdef", "xyz") != NULL)
+        return 163;
+
+    s = "abcdef";
+    if (strstr(s, "cd") != s + 2)
+        return 164;
+
+    s = "abcabc";
+    if (strstr(s, "abc") != s)
+        return 165;
+
+    if (strstr("abcabc", "abc") != strstr("abcabc", "abc"))
+        return 166;
+
+    s = "abcdef";
+    if (strstr(s, "") != s)
+        return 167;
+
+    s = "";
+    if (strstr(s, "") != s)
+        return 168;
+
+    if (strstr("", "a") != NULL)
+        return 169;
+
+    s = "a";
+    if (strstr(s, "a") != s)
+        return 170;
+
+    if (strstr("a", "b") != NULL)
+        return 171;
+
+    s = "aaaaab";
+    if (strstr(s, "aaab") != s + 2)
+        return 172;
+
+    s = "abababab";
+    if (strstr(s, "abab") != s)
+        return 173;
+
+    s = "mississippi";
+    if (strstr(s, "issi") != s + 1)
+        return 174;
+
+    if (strstr(s, "issip") != s + 4)
+        return 175;
+
+    if (strstr("abc", "abcd") != NULL)
+        return 176;
+
+    s = "abc";
+    if (strstr(s, "bc") != s + 1)
+        return 177;
+
+    if (strstr(s, "c") != s + 2)
+        return 178;
+
+    if (strstr(s, "d") != NULL)
+        return 179;
+
+    s = "abcabcabc";
+    if (strstr(s, "cab") != s + 2)
+        return 180;
 
     return 0;
 }

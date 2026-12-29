@@ -25,5 +25,6 @@ size_t strxfrm(char *dst, const char *src, size_t n);
 char *strdup(const char *s);
 char *strerror(int errnum);
 int strerror_r(int errnum, char *buf, size_t buflen);
+char *strstr(const char *hay, const char *needle);
 
 #endif
