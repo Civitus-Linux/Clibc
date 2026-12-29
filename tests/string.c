@@ -1,98 +1,365 @@
-#include <stddef.h>
 #include <string.h>
+
+static const char abc[] = "abc";
+static const char abcabc[] = "abcabc";
 
 int main(void)
 {
-    char buf[16];
+    char b[32];
 
-    if (strlen("abc") != 3)
+    if (memcpy(b, "abcd", 4) != b)
         return 1;
-    if (strnlen("abcdef", 3) != 3)
+
+    if (memcmp(b, "abcd", 4) != 0)
         return 2;
-    if (strcmp("abc", "abd") >= 0)
+
+    if (memcpy(b, "xyz", 0) != b)
         return 3;
-    if (strncmp("abc", "abd", 2) != 0)
+
+    if (b[0] != 'a')
         return 4;
 
-    strcpy(buf, "hi");
-    if (buf[0] != 'h' || buf[1] != 'i' || buf[2] != 0)
+    if (strcpy(b, "abcdef"), memmove(b + 2, b, 4) != b + 2)
         return 5;
 
-    strncpy(buf, "xy", 4);
-    if (buf[0] != 'x' || buf[1] != 'y' || buf[2] != 0 || buf[3] != 0)
+    if (strcmp(b, "ababcd") != 0)
         return 6;
 
-    if (memcmp("abc", "abc", 3) != 0)
+    if (strcpy(b, "abcdef"), memmove(b, b + 2, 4) != b)
         return 7;
-    if (memchr("abc", 'b', 3) == NULL)
+
+    if (strcmp(b, "cdefef") != 0)
         return 8;
-    if (strchr("abc", 'c') == NULL)
+
+    if (strcpy(b, "abc"), memmove(b, b + 1, 0) != b)
         return 9;
-    if (strrchr("abca", 'a') == NULL || strrchr("abca", 'a')[1] != 0)
+
+    if (strcmp(b, "abc") != 0)
         return 10;
 
-    memset(buf, 'z', 4);
-    if (buf[0] != 'z' || buf[3] != 'z')
+    if (memset(b, '#', sizeof b), memset(b, 'x', 3) != b)
         return 11;
 
-    memmove(buf + 2, buf, 2);
-    if (buf[2] != 'z' || buf[3] != 'z')
+    if (b[0] != 'x' || b[1] != 'x' || b[2] != 'x')
         return 12;
 
-    if (memccpy(buf, "ab,cd", ',', 5) != buf + 3)
+    if (b[3] != '#')
         return 13;
 
-    if (memcmp(buf, "ab,", 3) != 0)
+    if (memset(b, 0x141, 1), b[0] != 'A')
         return 14;
 
-    if (memccpy(buf, "abcde", 'z', 5) != NULL)
+    if (memset(b, 7, 0), b[0] != 'A')
         return 15;
 
-    if (memccpy(buf, "abc", 'a', 0) != NULL)
+    if (memcmp("abc", "abc", 3) != 0)
         return 16;
 
-    if (memccpy(buf, "a\xff", 0xff, 2) != buf + 2)
+    if (memcmp("abc", "abd", 3) >= 0)
         return 17;
 
-    if (strcoll("abc", "abc") != 0)
+    if (memcmp("abd", "abc", 3) <= 0)
         return 18;
 
-    if (strcoll("abc", "abd") >= 0)
+    if (memcmp("abc", "abd", 2) != 0)
         return 19;
 
-    if (strcoll("abd", "abc") <= 0)
+    if (memcmp("abc", "xyz", 0) != 0)
         return 20;
 
-    if (strcoll("", "") != 0)
+    if (memcmp("\xff", "\x01", 1) <= 0)
         return 21;
 
-    if (strcoll("", "a") >= 0)
+    if (memcmp("a\0b", "a\0c", 3) >= 0)
         return 22;
 
-    if (strcoll("a", "") <= 0)
+    if (memchr(abcabc, 'b', 6) != abcabc + 1)
         return 23;
 
-    if (strcoll("a", "ab") >= 0)
+    if (memchr(abc, 'z', 3) != NULL)
         return 24;
 
-    if (strcoll("B", "a") >= 0)
+    if (memchr(abcabc, 'c', 2) != NULL)
         return 25;
 
-    if (strcoll("\xc3", "z") <= 0)
+    if (memchr(abc, '\0', 4) != abc + 3)
         return 26;
 
-    if (strcoll("\xff", "a") <= 0)
+    if (memchr(abc, 'b' + 256, 3) == NULL)
         return 27;
 
-    if (strcoll("abc", "abd") != strcmp("abc", "abd"))
+    if (memchr(abc, 'a', 0) != NULL)
         return 28;
 
-    if (strxfrm(NULL, "abc", 0) != 3)                          return 29;
-    if (strxfrm(buf, "abc", 10) != 3 || strcmp(buf, "abc"))    return 30;
-    if (strxfrm(buf, "abc", 4)  != 3 || strcmp(buf, "abc"))    return 31;
-    if (strxfrm(buf, "abc", 3)  != 3)                          return 32;
-    if (strxfrm(buf, "abc", 1)  != 3)                          return 33;
-    if (strxfrm(buf, "", 10)    != 0 || buf[0] != '\0')        return 34;
+    if (memchr("\xff", 0xff, 1) == NULL)
+        return 29;
+
+    if (memset(b, '#', sizeof b), memccpy(b, "abcde", 'c', 5) != b + 3)
+        return 30;
+
+    if (strncmp(b, "abc", 3) != 0 || b[3] != '#')
+        return 31;
+
+    if (memccpy(b, "abcde", 'z', 5) != NULL)
+        return 32;
+
+    if (memcmp(b, "abcde", 5) != 0)
+        return 33;
+
+    if (memccpy(b, "abc", 'a', 0) != NULL)
+        return 34;
+
+    if (memccpy(b, "a\xff", 0xff, 2) != b + 2)
+        return 35;
+
+    if (memccpy(b, "abc", 'a', 3) != b + 1)
+        return 36;
+
+    if (strlen("") != 0)
+        return 37;
+
+    if (strlen("a") != 1)
+        return 38;
+
+    if (strlen("abcdef") != 6)
+        return 39;
+
+    if (strlen("ab\0cd") != 2)
+        return 40;
+
+    if (strnlen("abc", 10) != 3)
+        return 41;
+
+    if (strnlen("abc", 2) != 2)
+        return 42;
+
+    if (strnlen("abc", 3) != 3)
+        return 43;
+
+    if (strnlen("abc", 0) != 0)
+        return 44;
+
+    if (strnlen("", 5) != 0)
+        return 45;
+
+    if (strcmp("abc", "abc") != 0)
+        return 46;
+
+    if (strcmp("abc", "abd") >= 0)
+        return 47;
+
+    if (strcmp("abd", "abc") <= 0)
+        return 48;
+
+    if (strcmp("ab", "abc") >= 0)
+        return 49;
+
+    if (strcmp("abc", "ab") <= 0)
+        return 50;
+
+    if (strcmp("", "") != 0)
+        return 51;
+
+    if (strcmp("", "a") >= 0)
+        return 52;
+
+    if (strcmp("\xff", "a") <= 0)
+        return 53;
+
+    if (strncmp("abcd", "abce", 3) != 0)
+        return 54;
+
+    if (strncmp("abcd", "abce", 4) >= 0)
+        return 55;
+
+    if (strncmp("abce", "abcd", 4) <= 0)
+        return 56;
+
+    if (strncmp("abc", "xyz", 0) != 0)
+        return 57;
+
+    if (strncmp("abc", "abd", 5) >= 0)
+        return 58;
+
+    if (strncmp("abc", "abc", 5) != 0)
+        return 59;
+
+    if (strncmp("\xff", "a", 1) <= 0)
+        return 60;
+
+    if (strcpy(b, "hello") != b)
+        return 61;
+
+    if (strcmp(b, "hello") != 0)
+        return 62;
+
+    if (strcpy(b, ""), b[0] != '\0')
+        return 63;
+
+    if (memset(b, '#', sizeof b), strcpy(b, "ab"), b[3] != '#')
+        return 64;
+
+    if (memset(b, '#', sizeof b), strncpy(b, "abc", 5) != b)
+        return 65;
+
+    if (b[0] != 'a' || b[1] != 'b' || b[2] != 'c')
+        return 66;
+
+    if (b[3] != '\0' || b[4] != '\0')
+        return 67;
+
+    if (b[5] != '#')
+        return 68;
+
+    if (memset(b, '#', sizeof b), strncpy(b, "abcdef", 3), memcmp(b, "abc", 3) != 0)
+        return 69;
+
+    if (b[3] != '#')
+        return 70;
+
+    if (memset(b, '#', sizeof b), strncpy(b, "abc", 0), b[0] != '#')
+        return 71;
+
+    if (strcpy(b, "ab"), strcat(b, "cd") != b)
+        return 72;
+
+    if (strcmp(b, "abcd") != 0)
+        return 73;
+
+    if (strcpy(b, "ab"), strcat(b, ""), strcmp(b, "ab") != 0)
+        return 74;
+
+    if (b[0] = '\0', strcat(b, "xyz"), strcmp(b, "xyz") != 0)
+        return 75;
+
+    if (memset(b, '#', sizeof b), b[0] = 'a', b[1] = 'b', b[2] = '\0', strncat(b, "cdef", 2) != b)
+        return 76;
+
+    if (strcmp(b, "abcd") != 0)
+        return 77;
+
+    if (b[5] != '#')
+        return 78;
+
+    if (memset(b, '#', sizeof b), b[0] = 'a', b[1] = 'b', b[2] = '\0', strncat(b, "cdef", 4), strcmp(b, "abcdef") != 0)
+        return 79;
+
+    if (b[7] != '#')
+        return 80;
+
+    if (memset(b, '#', sizeof b), b[0] = 'a', b[1] = 'b', b[2] = '\0', strncat(b, "cdef", 10), strcmp(b, "abcdef") != 0)
+        return 81;
+
+    if (b[7] != '#')
+        return 82;
+
+    if (memset(b, '#', sizeof b), b[0] = 'a', b[1] = 'b', b[2] = '\0', strncat(b, "cdef", 0), strcmp(b, "ab") != 0)
+        return 83;
+
+    if (b[3] != '#')
+        return 84;
+
+    if (memset(b, '#', sizeof b), b[0] = 'a', b[1] = 'b', b[2] = '\0', strncat(b, "", 5), strcmp(b, "ab") != 0)
+        return 85;
+
+    if (memset(b, '#', sizeof b), b[0] = '\0', strncat(b, "xyz", 2), strcmp(b, "xy") != 0)
+        return 86;
+
+    if (b[3] != '#')
+        return 87;
+
+    if (strchr(abcabc, 'b') != abcabc + 1)
+        return 88;
+
+    if (strchr(abc, 'z') != NULL)
+        return 89;
+
+    if (strchr(abc, '\0') != abc + 3)
+        return 90;
+
+    if (strchr(abc, 'a' + 256) == NULL)
+        return 91;
+
+    if (strchr("", 'a') != NULL)
+        return 92;
+
+    if (strchr("", '\0') == NULL)
+        return 93;
+
+    if (strrchr(abcabc, 'b') != abcabc + 4)
+        return 94;
+
+    if (strrchr(abc, 'z') != NULL)
+        return 95;
+
+    if (strrchr(abc, '\0') != abc + 3)
+        return 96;
+
+    if (strrchr(abc, 'a') != abc)
+        return 97;
+
+    if (strrchr("", 'a') != NULL)
+        return 98;
+
+    if (strcoll("abc", "abc") != 0)
+        return 99;
+
+    if (strcoll("abc", "abd") >= 0)
+        return 100;
+
+    if (strcoll("abd", "abc") <= 0)
+        return 101;
+
+    if (strcoll("", "") != 0)
+        return 102;
+
+    if (strcoll("", "a") >= 0)
+        return 103;
+
+    if (strcoll("a", "") <= 0)
+        return 104;
+
+    if (strcoll("a", "ab") >= 0)
+        return 105;
+
+    if (strcoll("B", "a") >= 0)
+        return 106;
+
+    if (strcoll("\xc3", "z") <= 0)
+        return 107;
+
+    if (strcoll("\xff", "a") <= 0)
+        return 108;
+
+    if (strcoll("abc", "abd") != strcmp("abc", "abd"))
+        return 109;
+
+    if (strxfrm(NULL, "abc", 0) != 3)
+        return 110;
+
+    if (strxfrm(b, "abc", 10) != 3)
+        return 111;
+
+    if (strcmp(b, "abc") != 0)
+        return 112;
+
+    if (strxfrm(b, "abc", 4) != 3)
+        return 113;
+
+    if (strcmp(b, "abc") != 0)
+        return 114;
+
+    if (strxfrm(b, "abc", 3) != 3)
+        return 115;
+
+    if (strxfrm(b, "abc", 1) != 3)
+        return 116;
+
+    if (strxfrm(b, "", 10) != 0)
+        return 117;
+
+    if (b[0] != '\0')
+        return 118;
 
     return 0;
 }
