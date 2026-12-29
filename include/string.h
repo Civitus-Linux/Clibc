@@ -26,5 +26,6 @@ char *strdup(const char *s);
 char *strerror(int errnum);
 int strerror_r(int errnum, char *buf, size_t buflen);
 char *strstr(const char *hay, const char *needle);
+char *strndup(const char *s, size_t n);
 
 #endif

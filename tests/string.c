@@ -1,5 +1,5 @@
-
 #include <errno.h>
+#include <stdlib.h>
 #include <string.h>
 
 static const char abc[] = "abc";
@@ -21,7 +21,7 @@ int main(void)
     char *r;
     char *q;
     char buf[64];
-    const char *s;
+    char *s;
 
     if (memcpy(b, "abcd", 4) != b)
         return 1;
@@ -577,6 +577,26 @@ int main(void)
     s = "abcabcabc";
     if (strstr(s, "cab") != s + 2)
         return 180;
+
+    s = strndup("Hello World", 5);
+    if (s == NULL || strcmp(s, "Hello") != 0)
+        return 181;
+    free(s);
+
+    s = strndup("Hello", 20);
+    if (s == NULL || strcmp(s, "Hello") != 0)
+        return 182;
+    free(s);
+
+    s = strndup("Hello", 0);
+    if (s == NULL || strcmp(s, "") != 0)
+        return 183;
+    free(s);
+
+    s = strndup("", 10);
+    if (s == NULL || strcmp(s, "") != 0)
+        return 184;
+    free(s);
 
     return 0;
 }
