@@ -598,5 +598,38 @@ int main(void)
         return 184;
     free(s);
 
+      if (strspn("12345abc", "0123456789") != 5)
+        return 185;
+
+    if (strspn("abc", "0123456789") != 0)
+        return 186;
+
+    if (strspn("aabbcc", "ab") != 4)
+        return 187;
+
+    if (strspn("abc", "abc") != 3)
+        return 188;
+
+    if (strspn("", "abc") != 0)
+        return 189;
+
+    if (strspn("abc", "") != 0)
+        return 190;
+
+    if (strspn("ba", "ab") != 2)
+        return 191;
+
+    if (strspn("abc", "cba") != 3)
+        return 192;
+
+    if (strspn("\xff\xfe", "\xff") != 1)
+        return 193;
+
+    if (strspn("aaa", "a") != 3)
+        return 194;
+
+    if (strspn("abcabc", "ab") != 2)
+        return 195;
+
     return 0;
 }
