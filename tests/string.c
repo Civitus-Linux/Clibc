@@ -630,6 +630,39 @@ int main(void)
 
     if (strspn("abcabc", "ab") != 2)
         return 195;
+    
+    if (strcspn("hello, world", ",!") != 5)
+        return 196;
+
+    if (strcspn("abc", "xyz") != 3)
+        return 197;
+
+    if (strcspn("abc", "a") != 0)
+        return 198;
+
+    if (strcspn("abc", "") != 3)
+        return 199;
+
+    if (strcspn("", "abc") != 0)
+        return 200;
+
+    if (strcspn("abcabc", "c") != 2)
+        return 201;
+
+    if (strcspn("abc", "cba") != 0)
+        return 202;
+
+    if (strcspn("a,b,c", ",") != 1)
+        return 203;
+
+    if (strcspn("\xff\xfe", "\xfe") != 1)
+        return 204;
+
+    if (strcspn("aaa", "b") != 3)
+        return 205;
+
+    if (strcspn("linha\n", "\n") != 5)
+        return 206;
 
     return 0;
 }
