@@ -844,5 +844,151 @@ int main(void) {
         }
     }
 
+      {
+        char a[] = "a b c";
+        char *sv;
+        char *t;
+
+        t = strtok_r(a, " ", &sv);
+        if (t == NULL || strcmp(t, "a") != 0)
+            return 243;
+        t = strtok_r(NULL, " ", &sv);
+        if (t == NULL || strcmp(t, "b") != 0)
+            return 243;
+        t = strtok_r(NULL, " ", &sv);
+        if (t == NULL || strcmp(t, "c") != 0)
+            return 243;
+
+        if (strtok_r(NULL, " ", &sv) != NULL)
+            return 244;
+        if (strtok_r(NULL, " ", &sv) != NULL)
+            return 244;
+    }
+
+    {
+        char a[] = "  a  b  ";
+        char *sv;
+        char *t;
+
+        t = strtok_r(a, " ", &sv);
+        if (t == NULL || strcmp(t, "a") != 0)
+            return 245;
+        t = strtok_r(NULL, " ", &sv);
+        if (t == NULL || strcmp(t, "b") != 0)
+            return 245;
+        if (strtok_r(NULL, " ", &sv) != NULL)
+            return 245;
+    }
+
+    {
+        char a[] = "a,,b";
+        char *sv;
+        char *t;
+
+        t = strtok_r(a, ",", &sv);
+        if (t == NULL || strcmp(t, "a") != 0)
+            return 246;
+        t = strtok_r(NULL, ",", &sv);
+        if (t == NULL || strcmp(t, "b") != 0)
+            return 246;
+        if (strtok_r(NULL, ",", &sv) != NULL)
+            return 246;
+    }
+
+    {
+        char a[] = "a,b;c";
+        char *sv;
+        char *t;
+
+        t = strtok_r(a, ",;", &sv);
+        if (t == NULL || strcmp(t, "a") != 0)
+            return 247;
+        t = strtok_r(NULL, ",;", &sv);
+        if (t == NULL || strcmp(t, "b") != 0)
+            return 247;
+        t = strtok_r(NULL, ",;", &sv);
+        if (t == NULL || strcmp(t, "c") != 0)
+            return 247;
+    }
+
+    {
+        char a[] = "";
+        char *sv;
+
+        if (strtok_r(a, ",", &sv) != NULL)
+            return 248;
+    }
+
+    {
+        char a[] = ",,,";
+        char *sv;
+
+        if (strtok_r(a, ",", &sv) != NULL)
+            return 249;
+        if (strtok_r(NULL, ",", &sv) != NULL)
+            return 249;
+    }
+
+    {
+        char a[] = "abc";
+        char *sv;
+        char *t;
+
+        t = strtok_r(a, ",", &sv);
+        if (t == NULL || strcmp(t, "abc") != 0)
+            return 250;
+        if (strtok_r(NULL, ",", &sv) != NULL)
+            return 250;
+    }
+
+    {
+        char a[] = "a,b";
+        char *sv;
+
+        if (strtok_r(a, ",", &sv) != a)
+            return 251;
+        if (a[1] != '\0')
+            return 251;
+    }
+
+    {
+        char x[] = "x y";
+        char y[] = ",,,";
+        char *sv;
+
+        strtok_r(x, " ", &sv);
+        if (strtok_r(y, ",", &sv) != NULL)
+            return 252;
+        if (strtok_r(NULL, ",", &sv) != NULL)
+            return 252;
+    }
+
+    {
+        char a[] = "a b";
+        char b[] = "x y";
+        char *sa;
+        char *sb;
+        char *t;
+
+        t = strtok_r(a, " ", &sa);
+        if (t == NULL || strcmp(t, "a") != 0)
+            return 253;
+        t = strtok_r(b, " ", &sb);
+        if (t == NULL || strcmp(t, "x") != 0)
+            return 253;
+
+        t = strtok_r(NULL, " ", &sa);
+        if (t == NULL || strcmp(t, "b") != 0)
+            return 254;
+        t = strtok_r(NULL, " ", &sb);
+        if (t == NULL || strcmp(t, "y") != 0)
+            return 254;
+
+        if (strtok_r(NULL, " ", &sa) != NULL)
+            return 255;
+        if (strtok_r(NULL, " ", &sb) != NULL)
+            return 255;
+    }
+
   return 0;
 }
