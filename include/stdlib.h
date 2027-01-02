@@ -6,5 +6,6 @@
 void *malloc(size_t n);
 void free(void *p);
 int atoi(const char *str);
+void *calloc(size_t nmemb, size_t size);
 
 #endif
